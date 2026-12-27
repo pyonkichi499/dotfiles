@@ -4,14 +4,36 @@
     "pr": "",
     "sessionUrl": false
   },
-  "model": "sonnet",
+  "permissions": {
+    "blockReadsOutsideWorkingDirectories": true,
+    "ask": [
+      "Bash(git push *)"
+    ]
+  },
+  "model": "opus",
   "statusLine": {
     "type": "command",
     "command": "bash ~/.claude/statusline.sh"
   },
+  "timeFormat": "24-hour",
   "skipWorkflowUsageWarning": true,
   "theme": "auto",
-  "permissions": {
-    "blockReadsOutsideWorkingDirectories": true
+  "modelSettings": {
+    "claude-opus-5-6": {
+      "effortLevel": "high"
+    }
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ ! -f ~/.claude/hooks/block_ai_signature.py ] || python3 ~/.claude/hooks/block_ai_signature.py"
+          }
+        ]
+      }
+    ]
   }
 }
