@@ -95,3 +95,8 @@ ccusage() {
   local -a dirs=("$HOME/.claude" "${XDG_STATE_HOME:-$HOME/.local/state}"/claude-sandbox/*/.claude(N/))
   CLAUDE_CONFIG_DIR=${(j:,:)dirs} command ccusage "$@"
 }
+
+# direnv
+if command -v direnv &>/dev/null; then
+  eval "$(direnv hook zsh)"
+fi
