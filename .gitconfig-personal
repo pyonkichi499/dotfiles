@@ -1,4 +1,11 @@
 [user]
 	email = hrs499944@gmail.com
 	name = pyonkichi499
-	signingkey = A9212E851FDF5049
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
+
+# PC固有の signingkey（Git 管理外）
+[include]
+	path = ~/.gitconfig-personal-local

@@ -1,4 +1,23 @@
+# 会社用（デフォルト）。個人用設定で上書きできるよう includeIf より前に置く
+[user]
+	name = terauchi hiroshi
+	email = terauchi.hiroshi@cloud-ace.jp
+[commit]
+	gpgsign = true
+[tag]
+	gpgSign = true
+# PC固有の会社用 signingkey（Git 管理外）
+[include]
+	path = ~/.gitconfig-work-local
+
+[ghq]
+	root = ~/dev
+
 # 個人用GitHub設定（特定ディレクトリ配下で有効）
+[includeIf "gitdir:~/dev/github.com.hrs/"]
+	path = ~/.gitconfig-personal
+[includeIf "gitdir:~/dev/gitlab.com/"]
+	path = ~/.gitconfig-personal
 [includeIf "gitdir:~/work/private_github/"]
 	path = ~/.gitconfig-personal
 
@@ -6,10 +25,6 @@
 [includeIf "gitdir:~/dotfiles/"]
     path = ~/.gitconfig-personal
 
-# [user]
-# 	email = terauchi.hiroshi@cloud-ace.jp
-# 	name = terauchi hiroshi
-# 	signingkey = hoge
 # [credential]
 #     helper = store --file ~/.git-credentials
 
@@ -34,10 +49,6 @@
     smudge = git-lfs smudge -- %f
 [credential "https://source.developers.google.com"]
 	helper = gcloud.sh
-[commit]
-	gpgsign = true
-[tag]
-	gpgSign = true
 [init]
 	defaultBranch = main
 
