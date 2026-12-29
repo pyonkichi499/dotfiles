@@ -19,7 +19,7 @@
 
 ## AI ツールのコミット規約
 
-- [ ] `~/.claude/hooks/block_ai_signature.py` をこのリポジトリで管理し、`dotfilesLink.sh` でリンクする。`.claude/settings.json` から呼んでいるが、ファイルが無い環境では何も表示されずに無効になる
+- [x] `~/.claude/hooks/block_ai_signature.py` をこのリポジトリで管理し、`dotfilesLink.sh` でリンクする。`.claude/settings.json` から呼んでいるが、ファイルが無い環境では何も表示されずに無効になる
 - [ ] git フックでコミット規約を強制するかを決める（2026-09 は見送り。今は `ai/AGENTS.md` の指示とツール側の設定で対応している）
 
 ### git フックで強制する場合の設計
