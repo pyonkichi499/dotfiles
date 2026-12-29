@@ -1,0 +1,61 @@
+{
+    "proxy": "",
+    "git": {
+        "date_format": "locale"
+    },
+    "terminal": {
+        "dock": "bottom",
+        "font_family": "Fira Code",
+        "font_size": 24.0,
+        "font_weight": 400.0
+    },
+    "minimap": {
+        "show": "never"
+    },
+    "autosave": {
+        "after_delay": {
+            "milliseconds": 1000
+        }
+    },
+    "buffer_font_fallbacks": [
+        "UDEV Gothic",
+        "Menlo",
+        "Monaco",
+        "Courier New",
+        "monospace"
+    ],
+    "buffer_font_family": "Fira Code",
+    "file_types": {
+        "javascript": ["*.gs"],
+        "sql-bigquery": ["*.org"],
+        "sql": ["*.ddl"],
+        "python": ["*.py"]
+    },
+    "show_whitespaces": "boundary",
+    "show_edit_predictions": true,
+    "line_ending": "prefer_lf",
+    "ensure_final_newline_on_save": true,
+    "format_on_save": "on",
+    "agent_servers": {
+        "claude-acp": {
+            "type": "registry"
+        }
+    },
+    "base_keymap": "Cursor",
+    "ui_font_size": 20,
+    "buffer_font_size": 20.0,
+    "theme": "One Dark",
+    // プロジェクトパネル（ファイルツリー）を左側に固定
+    "project_panel": {
+        "auto_fold_dirs": false,
+        "dock": "left"
+    },
+    // AIアシスタント（チャットパネル）を右側に固定
+    "agent": {
+        "dock": "right"
+    },
+    // Git パネルなども左側にまとめる場合
+    "git_panel": {
+        "dock": "left"
+    }
+}

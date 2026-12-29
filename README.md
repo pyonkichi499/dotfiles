@@ -23,6 +23,17 @@ bash ~/dotfiles/dotfilesLink.sh
 
 macOS では `.gitconfig.local.example` を参考に `~/.gitconfig.local` を作り、`core.editor = cursor --wait` などを設定する。
 
+## Zed
+
+`.config/zed/settings.json` は macOS 用。Mac では次を入れてから `dotfilesLink.sh` を実行する。
+
+```bash
+brew install --cask zed font-fira-code font-udev-gothic
+```
+
+Windows 版の Zed は `%APPDATA%\Zed\settings.json` を読むので、リンクの対象外。共通の設定を変えたら手動で反映する。
+WSL への接続（`wsl_connections`）と PowerShell の指定は Windows 側にだけ置く。
+
 ## 構成
 
 - `.zshrc` から `.zsh/NN-*.zsh` を番号順に読み込む

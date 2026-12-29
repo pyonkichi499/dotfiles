@@ -37,6 +37,7 @@ link claude-sandbox/claude-sandbox .local/bin/claude-sandbox   # Docker 内で C
 # etc
 link .config/starship.toml .config/starship.toml
 link .config/ghostty/config .config/ghostty/config
+link .config/zed/settings.json .config/zed/settings.json
 link .customize_environment .customize_environment
 link .tmux.conf .tmux.conf
 link .ssh/config .ssh/config
