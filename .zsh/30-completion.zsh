@@ -1,4 +1,4 @@
-# Completion (compinit, terraform, gcloud lazy load)
+# Completion (compinit, terraform, gcloud)
 
 fpath=(~/.zsh/completion $fpath)
 
@@ -27,18 +27,14 @@ if command -v terraform &>/dev/null; then
   complete -o nospace -C "$(command -v terraform)" terraform
 fi
 
-# gcloud completion: lazy-load on first gcloud/gsutil/bq invocation
-if [[ -f "$HOME/google-cloud-sdk/completion.zsh.inc" ]]; then
-  __gcloud_completions_loaded=0
-  __load_gcloud_completions() {
-    (( __gcloud_completions_loaded )) && return
-    __gcloud_completions_loaded=1
-    source "$HOME/google-cloud-sdk/completion.zsh.inc"
-  }
-  gcloud() { __load_gcloud_completions; command gcloud "$@" }
-  gsutil() { __load_gcloud_completions; command gsutil "$@" }
-  bq() { __load_gcloud_completions; command bq "$@" }
-fi
+# gcloud completion: #compdef がなく compinit では登録されないため、明示的に source する
+for _gcloud_completion in {$HOME,/opt/homebrew/share}/google-cloud-sdk/completion.zsh.inc; do
+  if [[ -r $_gcloud_completion ]]; then
+    source $_gcloud_completion
+    break
+  fi
+done
+unset _gcloud_completion
 
 # cdr (recent directories)
 if [[ -n $(echo ${^fpath}/chpwd_recent_dirs(N)) && -n $(echo ${^fpath}/cdr(N)) ]]; then
